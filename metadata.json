@@ -1,0 +1,7 @@
+{
+  "name": "词语造句小达人",
+  "description": "一个帮助孩子练习语言表达的趣味应用。随机出现三个词语，孩子口述造句，AI给予积极点评和打分。",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
