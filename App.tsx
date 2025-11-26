@@ -244,6 +244,7 @@ const App: React.FC = () => {
                     <ResultCard 
                     result={result} 
                     onReset={startNewGame} 
+                    onNext={startNewGame}
                     />
                 )
                 )}
@@ -253,7 +254,7 @@ const App: React.FC = () => {
 
       {/* Footer */}
       <footer className="mt-12 text-center text-gray-400 text-sm pb-8">
-        <p>Powered by Zhipu GLM</p>
+        <p>Powered by 娇姐</p>
       </footer>
     </div>
   );

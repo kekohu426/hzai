@@ -2,15 +2,16 @@
 import React from 'react';
 import { EvaluationResult } from '../types';
 import { RadialBarChart, RadialBar, PolarAngleAxis } from 'recharts';
-import { RefreshCw, Star, ThumbsUp, Wand2, MessageCircleQuestion, Lightbulb, Volume2 } from 'lucide-react';
+import { RefreshCw, Star, ThumbsUp, Lightbulb, Volume2, ArrowRight } from 'lucide-react';
 import { audioService } from '../services/audioService';
 
 interface ResultCardProps {
   result: EvaluationResult;
   onReset: () => void;
+  onNext: () => void;
 }
 
-export const ResultCard: React.FC<ResultCardProps> = ({ result, onReset }) => {
+export const ResultCard: React.FC<ResultCardProps> = ({ result, onReset, onNext }) => {
   const data = [{ name: 'Score', value: result.score, fill: result.score >= 80 ? '#4ade80' : '#fbbf24' }];
 
   const playAudio = (text: string) => {
@@ -106,7 +107,14 @@ export const ResultCard: React.FC<ResultCardProps> = ({ result, onReset }) => {
 
           </div>
 
-          <div className="pt-4 flex justify-center">
+          <div className="pt-4 flex justify-center gap-3 flex-wrap">
+            <button
+              onClick={onNext}
+              className="flex items-center gap-2 px-8 py-4 bg-white text-gray-800 rounded-full font-bold border border-gray-200 hover:border-blue-200 hover:text-blue-600 transition-all shadow-sm hover:shadow-md"
+            >
+              <ArrowRight className="w-5 h-5" />
+              <span>换一组</span>
+            </button>
             <button
               onClick={onReset}
               className="flex items-center gap-2 px-10 py-4 bg-gray-900 text-white rounded-full font-bold hover:bg-gray-800 hover:scale-105 transition-all shadow-xl hover:shadow-2xl"
